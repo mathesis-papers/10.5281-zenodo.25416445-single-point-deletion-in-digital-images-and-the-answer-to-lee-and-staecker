@@ -1,0 +1,266 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,array}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\usepackage{xurl}
+\hypersetup{pdftitle={Single-point deletion in digital images and the answer to Lee and Staecker's question},pdfauthor={Haobo Ma; Wenlin Zhang},pdfsubject={Digital homotopy equivalence; CC BY 4.0}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{Single-point deletion in digital images\\and the answer to Lee and Staecker's question}
+\author{Haobo Ma\\\small ChronoAI Pte Ltd, Singapore
+\and Wenlin Zhang\\\small National University of Singapore\\\small ChronoAI Pte Ltd, Singapore}
+\date{19 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We answer Lee and Staecker's Question~7.4 (arXiv:2509.03023v2, \S7,
+p.~19) affirmatively by restricting the codomain of a map one step from
+the identity. Every finite \(1\)-reducible digital image admits a
+single-point deletion whose inclusion has a homotopy inverse with both
+composites one step from the identities. On a prism over an \(n\)-cycle
+with \(n\ge5\), every vertex can be deleted this way, yet every
+nonsurjective selfmap homotopic to the identity misses exactly \(n\) vertices.
+\end{abstract}
+
+\section{Deleting a point}
+
+Lee and Staecker \cite[Question~7.4, p.~19]{LS} ask
+\begin{quote}
+Let \(X\) be a \(1\)-reducible digital image. Then is there some
+\(p\in X\) such that \(X\) is \(1\)-homotopy equivalent to \(X-\{p\}\)?
+\end{quote}
+Yes. Staecker \cite[Theorem~3.1, p.~5]{S} and Lee and Staecker
+\cite[Theorem~7.2, p.~18]{LS} state the proper-subset result. To delete just one
+point, we use the one-step criterion of Haarmann, Murphy, Peters and
+Staecker \cite[Lemma~2.9, p.~290]{HMPS}. A map that misses \(p\) already
+takes values in \(X-\{p\}\), however many other points it misses.
+
+We use the conventions of \cite[pp.~3--5, 18]{LS}. A digital image is a
+set of lattice points with a reflexive symmetric adjacency \(\sim\).
+Thus any finite reflexive symmetric graph is allowed, by labelling its vertices with distinct lattice points. Subsets inherit adjacency, and continuous maps preserve it. A
+\(1\)-homotopy is a finite sequence of continuous maps in which successive
+maps \(g,h\) satisfy \(g(x)\sim h(x)\) for every \(x\). Write
+\(g\simeq_1 h\) if such a sequence joins them. A pair of continuous maps
+in opposite directions gives a \(1\)-homotopy equivalence if each
+composite is \(1\)-homotopic to the corresponding identity. A finite
+image is \(1\)-reducible if it is so equivalent to an image with fewer
+points.
+
+\begin{theorem}\label{thm:main}
+Let \(X\) be a finite \(1\)-reducible digital image. There is a continuous
+map \(f\colon X\to X\) with \(f(X)\subsetneq X\) such that whenever
+\(f(X)\subseteq A\subseteq B\subseteq X\), the inclusion
+\(i\colon A\hookrightarrow B\) and \(r\colon B\to A\), \(r(x)=f(x)\),
+satisfy
+\[
+  \mathrm{id}_B\simeq_1 i\circ r
+  \qquad\text{and}\qquad
+  \mathrm{id}_A\simeq_1 r\circ i
+\]
+in one step each.
+\end{theorem}
+
+\begin{proof}
+For the one-step criterion recalled in \cite[Lemma~7.1, p.~18]{LS},
+we follow Haarmann, Murphy, Peters and Staecker
+\cite[Lemmas~2.3 and 2.9, pp.~289--290]{HMPS}.
+Choose an equivalence \(u\colon X\to Z\), \(v\colon Z\to X\)
+with \(|Z|<|X|\). The last map in a \(1\)-homotopy
+\(\mathrm{id}_X=h_0,\ldots,h_m=v\circ u\) has image of size at most
+\(|Z|\). Let \(k\) be the first index for which \(h_k\) is not onto.
+Then \(k\geq 1\), and \(s=h_{k-1}\) is a bijection by finiteness.
+The permutation \(s\times s\) takes the finite set of adjacent ordered
+pairs into itself, hence onto itself. Thus \(s^{-1}\) is continuous.
+
+Now \(f=h_k\circ s^{-1}\) is continuous with image \(h_k(X)\), and
+evaluating the step from \(s\) to \(h_k\) at \(s^{-1}(x)\) gives
+\[
+    x=s(s^{-1}(x))\sim h_k(s^{-1}(x))=f(x).
+\]
+For the stated \(A,B\), the map \(r\) takes values in \(A\) and preserves
+adjacency there. For \(x\in B\) we have \(x\sim i(r(x))\) in \(B\).
+For \(a\in A\) both \(a\) and \(f(a)\) lie in \(A\), so
+\(a\sim r(i(a))\) in \(A\). These are precisely the required steps.
+\end{proof}
+
+\begin{corollary}
+Any points outside \(f(X)\) may be deleted in any order. Repeated
+single deletions lead to an induced image of minimum cardinality in
+the \(1\)-homotopy type.
+\end{corollary}
+\begin{proof}
+At each deletion take \(B\) to be the current set and \(A\) the remaining
+set. Both contain \(f(X)\). Whenever the current image is still reducible,
+apply Theorem~1 afresh. Cardinality decreases, and equivalences compose
+by composing the maps and concatenating the induced homotopies. The
+terminal image is irreducible, which means precisely that no smaller
+equivalent image exists.
+\end{proof}
+
+\section{How many points must a map miss?}
+
+Write \(G\times_1 Y\) for the box product \cite[Definition~2.3, p.~4]{LS}.
+Adjacent pairs agree in one coordinate and are adjacent in the other.
+All homotopies in this section are \(1\)-homotopies.
+
+\begin{theorem}
+Let \(G\) be a nonempty connected finite irreducible image and \(Y\)
+a finite image. For every integer \(k\ge0\), the images of selfmaps of
+\(G\times_1 Y\) joined to the identity in \(k\) steps are exactly
+\[
+    G\times h(Y),\qquad h\colon Y\to Y
+    \text{ joined to }\mathrm{id}_Y\text{ in }k\text{ steps}.
+\]
+\end{theorem}
+\begin{proof}
+Let a homotopy \(F_0,\ldots,F_k\) start at the identity of the product. Fix \(y\in Y\).
+On \(G\times\{y\}\) the first coordinates of these maps form a homotopy
+from \(\mathrm{id}_G\). Every slice is onto, since a first failure of
+surjectivity would give a one-step nonsurjection by the normalization
+in Theorem~1, making \(G\) reducible by taking its image as target.
+Hence every slice is bijective.
+
+For distinct adjacent \(g,g'\), the points \(F_t(g,y)\) and \(F_t(g',y)\)
+therefore differ in their first coordinates. Adjacency forces their second
+coordinates to agree. By connectedness this second coordinate is a
+single value \(h_t(y)\) throughout the layer. Evaluating at a fixed
+\(g\) and projecting shows that the \(h_t\) form a homotopy from
+\(\mathrm{id}_Y\). Thus \(F_k\) maps each layer onto
+\(G\times\{h_k(y)\}\). Conversely, any such homotopy on \(Y\) lifts by
+\((g,y)\mapsto(g,h_t(y))\), preserving adjacency at every step.
+\end{proof}
+
+Let \(C_n\) be the cycle on residues modulo \(n\), with adjacency given
+by differences \(0,\pm1\). Let \(I\) consist of two adjacent points.
+\begin{corollary}
+For \(n\ge5\), every nonsurjective selfmap of \(C_n\times_1 I\) homotopic
+to the identity has a whole layer as its image. Any subset of the other
+layer may be deleted in any order with the one-step equivalences of
+Theorem~1.
+\end{corollary}
+\begin{proof}
+We recall why \(C_n\) is irreducible \cite[Corollary~3.13, p.~293]{HMPS}.
+A map one step from \(\mathrm{id}_{C_n}\) has the form
+\(j\mapsto j+d_j\) with \(d_j\in\{-1,0,1\}\). The integer
+\(1+d_{j+1}-d_j\) lies in \([-1,3]\) and is congruent to \(0,\pm1\)
+modulo \(n\). For \(n\ge5\) it is at most \(1\). Thus \(d_{j+1}\le d_j\)
+cyclically, so the map is a rotation. Theorem~1 gives irreducibility.
+Theorem~3 now gives the first claim. Collapsing \(I\) to either endpoint
+takes one step, so the restriction argument gives the second.
+\end{proof}
+
+\section{The square and the one-step hypothesis}
+
+\paragraph{The square.}
+The paragraph after Question~7.4 in \cite[p.~19]{LS} says
+``there is no selfmap \(f:X\to X\) such that \(f(X)\) has cardinality
+\(3\)'' and ends ``but not in a single step.'' In fact, both a
+three-point image and the two single steps can be realized together.
+
+Label the unit square cyclically \(a=(0,0), b=(1,0), c=(1,1), d=(0,1)\)
+with horizontal and vertical adjacency \(c_1\). The map \(g=(a,b,a,d)\),
+listing values in cyclic order, is the diagonal retraction in the proof
+of Boxer and Staecker \cite[Theorem~6.6, pp.~13--14]{BS} for a
+\(2\)-by-\(2\) array and \(t=1\), up to relabelling. Dimitrova et al.\
+\cite[p.~4, before Lemma~1.4]{D} also count sixteen rank-three strong
+endomorphisms of the loopless square, maps preserving and reflecting adjacency.
+
+Precompose \(g\) with the rotation taking each vertex to its predecessor.
+The resulting map \(f=(d,a,b,a)\) takes the boundary walk to \(d,a,b,a,d\),
+so it preserves adjacency. Every vertex moves to a neighbor, and
+\(f(X)=X-\{c\}\). The restriction argument gives both steps.
+Any retraction must fix \(a,b,d\), forcing \(c\) to the
+only common neighbor of \(b,d\) in the target, namely \(a\).
+This diagonal move rules out a one-step retraction.
+
+\paragraph{Longer homotopies.}
+Lee and Staecker \cite[Lemma~2.9, p.~5]{LS} state that if
+``\(f\simeq_i\mathrm{id}_X\)'' then ``\(X\) and \(f(X)\) are
+\(i\)-homotopy equivalent.'' Here \(i\in\{1,2\}\). For \(i=1\) the one-step case follows
+by taking \(A=f(X)\) and \(B=X\) in the restriction argument.
+For several steps, intermediate maps can leave \(f(X)\).
+
+Indeed, join a vertex \(z\) to every vertex of an induced cycle
+\(v_0,\ldots,v_4\) of length five and attach a path
+\(z,w_1,\ldots,w_4\) with no further edges. This image contracts to
+\(z\) by successively moving the terminal vertex of the path to its
+predecessor, then moving the cycle to \(z\). Send \(z\) and the cycle
+to \(v_0\) and each \(w_j\) to \(v_j\). This continuous map is homotopic
+to the identity since precomposing it with the contraction joins it to
+the constant \(v_0\), which is one step from the constant \(z\).
+Its image \(C_5\) is irreducible by the proof of Corollary~4, so it
+cannot be equivalent to the contractible domain.
+
+\paragraph{Scope.}
+In a \(2\)-homotopy, successive maps \(u,v\) satisfy \(u(x)\sim v(y)\)
+whenever \(x\sim y\). The proof of Theorem~1 works with this condition, recovering
+\cite[Theorem~7.3, pp.~18--19]{LS}. Replace the step from \(s\) to \(h_k\)
+by the condition \(s(x)\sim h_k(y)\) whenever \(x\sim y\)
+\cite[Lemma~2.5, p.~4]{LS}. Substituting \(s^{-1}(x),s^{-1}(y)\)
+gives \(x\sim f(y)\), which restricts to both induced sets. Both arguments
+give the one-step version of Lemma~2.9.
+
+The cycle with its added vertex and path also disproves the unrestricted statement for \(i=2\).
+At each leaf deletion the predecessor is adjacent to the leaf and all
+its neighbors. The final collapse sends everything to a universal vertex.
+These steps satisfy the cross-adjacency condition above, and composing each
+with the preceding folds gives a homotopy on the original domain.
+Precomposition by the given selfmap again connects it to a constant.
+A \(2\)-equivalence with the cycle would imply a \(1\)-equivalence.
+
+The picture problems \cite[Question~4.7, Conjecture~7.7
+and Question~7.8]{LS} additionally constrain the complement.
+
+\paragraph{Formalization.}
+In \href{https://github.com/the-omega-institute/trureturing/blob/cc2b9d7054213d280c967d4c387cc952d62b2318/D5/S3/Topology/DigitalHomotopy/LeeStaeckerQuestion74.lean}{\texttt{LeeStaeckerQuestion74.lean}},
+\texttt{question74} proves the single deletion with both one-step
+homotopies for a finite planar \(c_u\)-image equivalent under \(1\)-homotopy
+to a smaller finite \(c_v\)-image in any dimension. In \(c_u\)-adjacency,
+at most \(u\) coordinates change, each by one unit. The file also proves single deletion for finite relations and
+corestriction to any induced target containing a one-step image. The
+simultaneous nested statement, Corollary~2, the product results and
+the examples and extensions in this section have written proofs.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{BS}
+L.~Boxer and P.~C.~Staecker, \emph{Fixed point sets in digital topology, 1},
+\href{https://arxiv.org/abs/1901.11093v1}{arXiv:1901.11093v1} (2019).
+\bibitem{D}
+I.~Dimitrova, V.~H.~Fernandes, J.~Koppitz and T.~M.~Quinteiro,
+\emph{On monoids of endomorphisms of a cycle graph},
+\href{https://arxiv.org/abs/2310.04149v1}{arXiv:2310.04149v1} (2023).
+\bibitem{HMPS}
+J.~Haarmann, M.~P.~Murphy, C.~S.~Peters and P.~C.~Staecker,
+\emph{Homotopy equivalence in finite digital images},
+J. Math. Imaging Vision \textbf{53} (2015), 288--302.
+\href{https://doi.org/10.1007/s10851-015-0578-8}{doi:10.1007/s10851-015-0578-8}.
+
+\bibitem{LS}
+D.-W.~Lee and P.~C.~Staecker,
+\emph{Homotopy equivalence of digital pictures in \(\mathbb Z^2\)},
+\href{https://arxiv.org/abs/2509.03023v2}{arXiv:2509.03023v2} (2025).
+Also in Topology Appl. \textbf{390} (2026), 109878.
+\href{https://doi.org/10.1016/j.topol.2026.109878}{doi:10.1016/j.topol.2026.109878}.
+\bibitem{S}
+P.~C.~Staecker, \emph{Some enumerations of binary digital images},
+\href{https://arxiv.org/abs/1502.06236v1}{arXiv:1502.06236v1} (2015).
+\end{thebibliography}
+
+\smallskip
+\noindent\small Copyright \copyright\ 2026 Haobo Ma and Wenlin Zhang.
+Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0).
+\end{document}

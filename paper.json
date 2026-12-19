@@ -1,0 +1,69 @@
+{
+  "files": {
+    "pdf": {
+      "bytes": 64182,
+      "matches_public": true,
+      "path": "paper.pdf",
+      "public_sha256": "d67148c07fc587a466afcce511942006b207be57a8c4b18664f5a27828837ac9",
+      "sha256": "d67148c07fc587a466afcce511942006b207be57a8c4b18664f5a27828837ac9"
+    },
+    "source": {
+      "bytes": 5526,
+      "matches_public": true,
+      "path": "source.archive",
+      "public_sha256": "4c38dc951d75bf1d2da1b9d6a9a7b3b76855b40be25dcd93245368514daf1cb7",
+      "sha256": "4c38dc951d75bf1d2da1b9d6a9a7b3b76855b40be25dcd93245368514daf1cb7"
+    }
+  },
+  "source_identity": "Mathesis public projection",
+  "work": {
+    "abstract_text": "We answer Lee and Staecker's Question 7.4 (arXiv:2509.03023v2, §7, p. 19) affirmatively by restricting the codomain of a map one step from the identity. Every finite 1-reducible digital image admits a single-point deletion whose inclusion has a homotopy inverse with both composites one step from the identities. On a prism over an n-cycle with n ≥ 5, every vertex can be deleted this way, yet every nonsurjective selfmap homotopic to the identity misses exactly n vertices.",
+    "authors": [
+      {
+        "affiliation": "ChronoAI Pte Ltd, Singapore",
+        "name": "Haobo Ma"
+      },
+      {
+        "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore",
+        "name": "Wenlin Zhang"
+      }
+    ],
+    "concept_doi": null,
+    "current_version": 2,
+    "doi": null,
+    "kind": "note",
+    "lean_source": {
+      "revision": "cc2b9d7054213d280c967d4c387cc952d62b2318",
+      "url": "https://github.com/the-omega-institute/trureturing/blob/cc2b9d7054213d280c967d4c387cc952d62b2318/D5/S3/Topology/DigitalHomotopy/LeeStaeckerQuestion74.lean"
+    },
+    "license": "CC-BY-4.0",
+    "msc": [],
+    "pdf": {
+      "bytes": 64182,
+      "sha256": "d67148c07fc587a466afcce511942006b207be57a8c4b18664f5a27828837ac9",
+      "url": "/api/v1/collected-papers/lee-staecker-2025-question-7-4/files/pdf?version=2"
+    },
+    "previous_version": null,
+    "publication": "public",
+    "published_on": "2026-12-19T11:44:33.442378924Z",
+    "record": "lee-staecker-2025-question-7-4",
+    "repository_name": "10.5281-zenodo.25416445-single-point-deletion-in-digital-images-and-the-answer-to-lee-and-staecker",
+    "source": {
+      "bytes": 5526,
+      "sha256": "4c38dc951d75bf1d2da1b9d6a9a7b3b76855b40be25dcd93245368514daf1cb7",
+      "url": "/api/v1/collected-papers/lee-staecker-2025-question-7-4/files/source?version=2"
+    },
+    "title": "Single-point deletion in digital images and the answer to Lee and Staecker's question",
+    "versions": [
+      {
+        "changelog": null,
+        "previous_version": null,
+        "published_on": "2026-12-19T11:44:33.442378924Z",
+        "revision": "2",
+        "version": 2,
+        "version_label": null
+      }
+    ],
+    "work": "lee-staecker-2025-question-7-4"
+  }
+}
