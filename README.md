@@ -5,13 +5,15 @@
 We answer Lee and Staecker's Question 7.4 (arXiv:2509.03023v2, §7, p. 19) affirmatively by restricting the codomain of a map one step from the identity. Every finite 1-reducible digital image admits a single-point deletion whose inclusion has a homotopy inverse with both composites one step from the identities. On a prism over an n-cycle with n ≥ 5, every vertex can be deleted this way, yet every nonsurjective selfmap homotopic to the identity misses exactly n vertices.
 
 - PDF: [frozen public file](paper.pdf)
+- DOI: [https://doi.org/10.5281/zenodo.25416446](https://doi.org/10.5281/zenodo.25416446)
+- Concept DOI: [https://doi.org/10.5281/zenodo.25416445](https://doi.org/10.5281/zenodo.25416445)
 - License: CC-BY-4.0
 - Version: 2
 - Mathesis record: [lee-staecker-2025-question-7-4](https://mathesis-omega-research.apps.chrono-ai.fun/papers/lee-staecker-2025-question-7-4?version=2)
 
 ## How to cite
 
-Haobo Ma, Wenlin Zhang (2026). Single-point deletion in digital images and the answer to Lee and Staecker's question. Mathesis, version 2. https://mathesis-omega-research.apps.chrono-ai.fun/papers/lee-staecker-2025-question-7-4?version=2
+Haobo Ma, Wenlin Zhang (2026). Single-point deletion in digital images and the answer to Lee and Staecker's question. Mathesis, version 2. https://doi.org/10.5281/zenodo.25416446
 
 ## Statement progress
 
